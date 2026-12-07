@@ -53,3 +53,11 @@ class RiskScore(BaseModel):
     label: str  # "low", "medium", "high"
     reasons: list[str]
     summary: WalletSummary
+
+
+class FraudPrediction(BaseModel):
+    address: str
+    fraud_probability: float
+    prediction: str  # "fraud" or "legitimate"
+    confidence: float  # 0 = uncertain, 1 = certain
+    feature_importance: dict[str, float]
